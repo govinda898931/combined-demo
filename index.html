@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Swiggy Mainstage demo</title>
-<meta name="description" content="Pick a flow: the full event journey, or the student, club, sponsor, vendor and operations apps.">
+<meta name="description" content="Watch the video or pick a flow: the full event journey, or the student, club, sponsor, vendor and operations apps.">
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,70 +12,75 @@
 <style>
 *{box-sizing:border-box;margin:0}
 body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:#FF5200;color:#16161d;line-height:1.45;min-height:100vh}
-main{max-width:1240px;margin:0 auto;padding:28px 20px 20px}
+main{max-width:1400px;margin:0 auto;padding:28px 20px 20px}
 a{color:inherit;text-decoration:none}
 .logo{display:inline-block;background:#fff;border-radius:16px;padding:10px 16px}
 .logo img{display:block;height:48px;width:auto}
-h1{color:#fff;font-size:clamp(26px,3.6vw,40px);font-weight:800;line-height:1.15;margin:20px 0 6px}
+h1{color:#fff;font-size:clamp(26px,3.6vw,40px);font-weight:800;line-height:1.15;margin:16px 0 4px}
 .sub{color:#fff;font-size:17px;font-weight:600}
-h2{color:#fff;font-size:21px;font-weight:800;margin:30px 0 12px}
-.card,.hero{background:#fff;border-radius:20px;overflow:hidden;transition:transform .15s,box-shadow .15s}
-.card:hover,.hero:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(60,10,0,.3)}
+.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;margin-top:20px}
+.video{background:#16161d;border-radius:20px;overflow:hidden;aspect-ratio:16/9;align-self:start}
+.video iframe{display:block;width:100%;height:100%;border:0}
+.stack{display:flex;flex-direction:column;gap:10px}
+.card{flex:1;display:flex;align-items:center;gap:12px;min-height:66px;padding:8px 14px 8px 8px;background:#fff;border-radius:16px;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(60,10,0,.3)}
 a:focus-visible{outline:4px solid #2A1259;outline-offset:3px}
-.hero{display:grid;grid-template-columns:1fr 330px;margin-top:22px}
-.hero .txt{padding:32px;align-self:center}
-.hero strong{display:block;font-size:28px;font-weight:800;margin-bottom:8px}
-.hero .p{display:block;font-size:17px;color:#44444f;max-width:56ch;margin-bottom:20px}
-.tag{display:inline-block;background:#F0E8FF;color:#5a1fc4;font-weight:800;font-size:13px;border-radius:99px;padding:5px 12px;margin-bottom:12px}
-.shot{display:block;background:#FFEDE3;height:230px;overflow:hidden;padding:18px 18px 0}
-.shot img{display:block;width:100%;max-width:230px;margin:0 auto;border-radius:15%/7%}
-.hero .shot{height:290px}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-.card{display:flex;flex-direction:column}
-.body{display:flex;flex-direction:column;flex:1;gap:6px;padding:16px;font-size:14.5px;color:#44444f}
-.body strong{font-size:18px;font-weight:800;color:#16161d}
-.btn{display:inline-block;background:#6F2EDD;color:#fff;font-weight:800;border-radius:12px;padding:12px 16px;text-align:center}
-.body .btn{margin-top:auto;font-size:14px}
-.hero .btn{padding:14px 24px;font-size:17px}
+.shot{flex:none;width:58px;height:54px;background:#FFEDE3;border-radius:10px;overflow:hidden;padding:5px 7px 0}
+.shot img{display:block;width:100%;border-radius:5px 5px 0 0}
+.body{flex:1;min-width:0;font-size:13px;line-height:1.3;color:#44444f}
+.body strong{display:block;font-size:16px;font-weight:800;color:#16161d}
+.go{flex:none;background:#6F2EDD;color:#fff;font-weight:800;font-size:13px;border-radius:10px;padding:8px 12px}
+.first{background:#F0E8FF}
+.note{color:#fff;font-size:14px;font-weight:600;margin-top:10px}
+.note a{text-decoration:underline}
 footer{color:#fff;font-size:14px;font-weight:600;text-align:center;padding:26px 0 6px}
-@media(max-width:1050px){.grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}}
-@media(max-width:700px){.hero{grid-template-columns:1fr}.hero .txt{padding:22px}.hero .shot{height:200px}}
-@media(prefers-reduced-motion:reduce){.card,.hero{transition:none}}
+@media(max-width:1150px) and (min-width:861px){.body span{display:none}}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}main{padding:20px 14px}.video{border-radius:14px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
 <body>
 <main>
   <span class="logo"><img src="img/logo.png" alt="Swiggy Mainstage"></span>
   <h1>Campus events, from first interest to final report</h1>
-  <p class="sub">Pick a flow to open it.</p>
-  <a class="hero" href="https://mainstage-full-journey.vercel.app" target="_blank" rel="noopener">
-    <span class="txt"><span class="tag">Start here</span><strong>Full journey</strong>
-      <span class="p">Follow one event, Encore Night, through everyone involved: the student, club, sponsor, vendor and gate crew.</span>
-      <span class="btn">Open full journey</span></span>
-    <span class="shot"><img src="img/full-journey.jpg" alt="Encore Night event page"></span>
-  </a>
-  <h2>Or open one app</h2>
-  <div class="grid">
+  <p class="sub">Watch the video, or pick a flow to open it.</p>
+  <div class="top">
+    <div>
+      <div class="video"><iframe src="https://drive.google.com/file/d/1J8nOJLcvzZYfzDxQOLW7I51kiU4T760O/preview" title="Swiggy Mainstage video" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+      <p class="note">Video not playing? <a href="https://drive.google.com/file/d/1J8nOJLcvzZYfzDxQOLW7I51kiU4T760O/view" target="_blank" rel="noopener">Open it in Google Drive</a></p>
+    </div>
+    <nav class="stack" aria-label="Demo flows">
+      <a class="card first" href="https://mainstage-full-journey.vercel.app" target="_blank" rel="noopener">
+        <span class="shot"><img src="img/full-journey.jpg" alt=""></span>
+        <span class="body"><strong>Full journey</strong><span>Start here: one event, through everyone involved.</span></span>
+        <span class="go">Open</span>
+      </a>
       <a class="card" href="https://mainstage-student.vercel.app" target="_blank" rel="noopener">
-        <span class="shot"><img src="img/student.jpg" alt="Student app home screen"></span>
-        <span class="body"><strong>Student</strong><span>Find campus events, tap interested, and get your entry pass.</span><span class="btn">Open student app</span></span>
+        <span class="shot"><img src="img/student.jpg" alt=""></span>
+        <span class="body"><strong>Student app</strong><span>Find events and get your entry pass.</span></span>
+        <span class="go">Open</span>
       </a>
       <a class="card" href="https://mainstage-club.vercel.app" target="_blank" rel="noopener">
-        <span class="shot"><img src="img/club.jpg" alt="Club app home screen"></span>
-        <span class="body"><strong>Club</strong><span>Plan an event, pitch it to sponsors, book vendors and scan entries.</span><span class="btn">Open club app</span></span>
+        <span class="shot"><img src="img/club.jpg" alt=""></span>
+        <span class="body"><strong>Club app</strong><span>Plan, pitch, book vendors, scan entries.</span></span>
+        <span class="go">Open</span>
       </a>
       <a class="card" href="https://mainstage-sponsor.vercel.app" target="_blank" rel="noopener">
-        <span class="shot"><img src="img/sponsor.jpg" alt="Sponsor app home screen"></span>
-        <span class="body"><strong>Sponsor</strong><span>Find events to back, make deals and see how many people came.</span><span class="btn">Open sponsor app</span></span>
+        <span class="shot"><img src="img/sponsor.jpg" alt=""></span>
+        <span class="body"><strong>Sponsor app</strong><span>Back events and see who came.</span></span>
+        <span class="go">Open</span>
       </a>
       <a class="card" href="https://mainstage-vendor.vercel.app" target="_blank" rel="noopener">
-        <span class="shot"><img src="img/vendor.jpg" alt="Vendor app home screen"></span>
-        <span class="body"><strong>Vendor</strong><span>Get booking requests, send quotes and track payments.</span><span class="btn">Open vendor app</span></span>
+        <span class="shot"><img src="img/vendor.jpg" alt=""></span>
+        <span class="body"><strong>Vendor app</strong><span>Get requests, send quotes, track payments.</span></span>
+        <span class="go">Open</span>
       </a>
       <a class="card" href="https://mainstage-ops.vercel.app" target="_blank" rel="noopener">
-        <span class="shot"><img src="img/ops.jpg" alt="Swiggy operations app home screen"></span>
-        <span class="body"><strong>Swiggy operations</strong><span>Review scan alerts, settle disputes and check new accounts.</span><span class="btn">Open operations app</span></span>
+        <span class="shot"><img src="img/ops.jpg" alt=""></span>
+        <span class="body"><strong>Swiggy operations app</strong><span>Review alerts, disputes and new accounts.</span></span>
+        <span class="go">Open</span>
       </a>
+    </nav>
   </div>
   <footer>Student concept, sample data. Not an official app.</footer>
 </main>
